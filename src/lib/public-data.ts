@@ -44,6 +44,7 @@ export async function getPublicClinicData(): Promise<PublicClinicData> {
           "id, full_name, role, specialty, degrees, plain_summary, registration_no, photo_url, print_margins"
         )
         .eq("role", "doctor")
+        .in("specialty", ["eye", "dental"])
         .order("specialty", { ascending: false }),
       supabase
         .from("services")

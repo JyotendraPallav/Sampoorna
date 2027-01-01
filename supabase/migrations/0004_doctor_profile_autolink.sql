@@ -1,4 +1,4 @@
--- Automatically attach pre-configured doctor profiles when invited/registered in Supabase Auth
+-- Automatically attach pre-configured doctor & support profiles when invited/registered in Supabase Auth
 create or replace function public.handle_sampoorna_doctor_signup()
 returns trigger
 language plpgsql
@@ -44,6 +44,22 @@ begin
       degrees = excluded.degrees,
       plain_summary = excluded.plain_summary,
       photo_url = excluded.photo_url;
+  elsif lower(new.email) = 'jyotendra@gmail.com' then
+    insert into public.profiles (
+      id, full_name, role, specialty, degrees, plain_summary, photo_url
+    ) values (
+      new.id,
+      'Jyotendra (Clinic Support)',
+      'doctor',
+      null,
+      '',
+      '',
+      ''
+    )
+    on conflict (id) do update set
+      full_name = excluded.full_name,
+      role = 'doctor',
+      specialty = null;
   end if;
   return new;
 end;
