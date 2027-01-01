@@ -125,6 +125,22 @@ export function VisitEntryForm({
   useEffect(() => {
     const timer = setTimeout(() => {
       try {
+        const hasAnyInput =
+          complaint.trim() ||
+          diagnosis.trim() ||
+          advice.trim() ||
+          followUpDate ||
+          vaOd ||
+          vaOs ||
+          iop ||
+          teeth ||
+          procedure ||
+          dentalNotes ||
+          medicines.some((m) => m.name.trim() || m.dose.trim() || m.timing.trim() || m.days.trim());
+        if (!hasAnyInput) {
+          localStorage.removeItem(draftKey);
+          return;
+        }
         const payload: DraftPayload = {
           specialty,
           visitDate,
@@ -235,20 +251,29 @@ export function VisitEntryForm({
         }
       }
 
-      // Clear local draft only after confirmed save
+      // Reset form and clear local draft before navigating so returning via <Activity> starts fresh
+      setComplaint("");
+      setDiagnosis("");
+      setMedicines([{ name: "", dose: "", timing: "", days: "" }]);
+      setAdvice("");
+      setFollowUpDate("");
+      setVaOd("");
+      setVaOs("");
+      setIop("");
+      setRxOd(EMPTY_RX);
+      setRxOs(EMPTY_RX);
+      setTeeth("");
+      setProcedure("");
+      setDentalNotes("");
+      setPendingFile(null);
       localStorage.removeItem(draftKey);
       setRecoveredDraft(false);
+      setDraftSavedAt(null);
       setSaving(false);
 
       if (andPrint) {
         router.push(`/portal/visits/${res.visitId}/print`);
       } else {
-        setComplaint("");
-        setDiagnosis("");
-        setMedicines([{ name: "", dose: "", timing: "", days: "" }]);
-        setAdvice("");
-        setFollowUpDate("");
-        setPendingFile(null);
         router.refresh();
       }
     } catch {

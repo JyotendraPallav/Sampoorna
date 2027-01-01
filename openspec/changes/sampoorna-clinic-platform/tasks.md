@@ -17,20 +17,20 @@
 
 - [x] 3.1 Build responsive mobile-first Stitch layout (`Sampoorna Editorial Care` organic flow, curved SVG dividers, pill buttons), header with `Open Today • 11:00 AM – 5:00 PM` pill, optional active notice banner, footer, and mobile sticky bottom Call/Book bar (`7903742347`, `9163426881`); verify zero horizontal overflow at 360px and desktop widths
 - [x] 3.2 Implement `/` following the refined Stitch Desktop & Mobile layout: editorial hero with symptom quick-select chips, Eye/Dental specialty explorer, arch/pebble doctor cards with uploaded portraits and plain-English bios, ₹200 consultation fee & walk-in reassurance, Clinic Updates / Gallery & Google Reviews slots, social links, and Location + 2nd-floor accessibility FAQ; verify all sections render from Supabase data
-- [ ] 3.3 Implement inline `#book` section on `/` and `/book` route (specialty, `Morning 11–2` / `Afternoon 2–5` session pills, pre-filled reason from symptom chips, name, phone, required DPDP consent checkbox, plus pre-filled `Send via WhatsApp` button) and `/privacy` plain-language privacy policy; verify unchecked consent blocks submission and valid submission inserts into `appointments`
+- [x] 3.3 Implement inline `#book` section on `/` and `/book` route (specialty, `Morning 11–2` / `Afternoon 2–5` session pills, pre-filled reason from symptom chips, name, phone, required DPDP consent checkbox, plus pre-filled `Send via WhatsApp` button) and `/privacy` plain-language privacy policy; verify unchecked consent blocks submission and valid submission inserts into `appointments`
 - [x] 3.4 Add Open Graph metadata, preview card image, `sitemap.xml`, `robots.txt`, and local medical clinic JSON-LD schema; verify tags in page HTML for clean WhatsApp link previews
 
 ## 4. Clinic Portal — Auth, Queue & Patient History
 
-- [ ] 4.1 Implement `/portal/login` and Next.js auth middleware redirecting unauthenticated requests away from `/portal/*`; verify signed-out requests to `/portal/queue` redirect to login
-- [ ] 4.2 Build `/portal/queue` showing Today's Queue (web requests + fast walk-in modal reusing existing patients by phone), date/specialty filters, status transitions, and Supabase Realtime updates with 30s polling fallback; verify a new web request appears automatically without manual refresh
-- [ ] 4.3 Build `/portal/patients` phone/name search and `/portal/patients/[id]` chronological visit history timeline showing Eye/Dental tags, follow-up dates, attached reports, and print buttons; verify partial phone lookup returns matching patients
-- [ ] 4.4 Build the visit entry form with default core fields (complaint, diagnosis, medicines list, advice, follow-up), collapsible **Advanced / Specialty Details** (Eye OD/OS VA & spectacle Rx; Dental teeth & procedure), private report upload, and `localStorage` debounced draft auto-save with offline retry banner; verify reloading mid-entry recovers the draft and simulated save failure preserves input
+- [x] 4.1 Implement `/portal/login` and Next.js auth middleware redirecting unauthenticated requests away from `/portal/*`; verify signed-out requests to `/portal/queue` redirect to login
+- [x] 4.2 Build `/portal/queue` showing Today's Queue (web requests + fast walk-in modal reusing existing patients by phone), date/specialty filters, status transitions, and Supabase Realtime updates with 30s polling fallback; verify a new web request appears automatically without manual refresh
+- [x] 4.3 Build `/portal/patients` phone/name search and `/portal/patients/[id]` chronological visit history timeline showing Eye/Dental tags, follow-up dates, attached reports, and print buttons; verify partial phone lookup returns matching patients
+- [x] 4.4 Build the visit entry form with default core fields (complaint, diagnosis, medicines list, advice, follow-up), collapsible **Advanced / Specialty Details** (Eye OD/OS VA & spectacle Rx; Dental teeth & procedure), private report upload, and `localStorage` debounced draft auto-save with offline retry banner; verify reloading mid-entry recovers the draft and simulated save failure preserves input
 
 ## 5. Prescription Printing & Self-Management CMS
 
-- [ ] 5.1 Build `/portal/visits/[id]/print` defaulting to **Pre-Printed Card (Body Only)** with doctor-configured millimeter margin offsets and an optional **Include Full Letterhead** toggle; verify print preview omits duplicate letterhead by default and includes it when toggled
-- [ ] 5.2 Build `/portal/settings` with no-code forms for OPD hours, notice banner, services, gallery photo uploads, social links, and per-doctor print margin calibration + **Print Calibration Test Box** button; verify saving any content change calls `revalidatePath()` and updates `/` immediately without redeploy
+- [x] 5.1 Build `/portal/visits/[id]/print` defaulting to **Pre-Printed Card (Body Only)** with doctor-configured millimeter margin offsets and an optional **Include Full Letterhead** toggle; verify print preview omits duplicate letterhead by default and includes it when toggled
+- [x] 5.2 Build `/portal/settings` with no-code forms for OPD hours, notice banner, services, gallery photo uploads, social links, and per-doctor print margin calibration + **Print Calibration Test Box** button; verify saving any content change calls `revalidatePath()` and updates `/` immediately without redeploy
 
 ## 6. Deployment, Domain & Day-2 Operations
 
