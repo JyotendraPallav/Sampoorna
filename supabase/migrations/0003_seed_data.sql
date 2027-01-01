@@ -30,11 +30,12 @@ insert into public.site_settings (
   '7903742347',
   '9163426881',
   '917903742347',
-  'https://maps.google.com/?q=Paliganj+Patna+Bihar'
+  'https://maps.app.goo.gl/6BY8A2dDN3JDKSWU6?g_st=aw'
 )
 on conflict (id) do update set
   consultation_fee_inr = excluded.consultation_fee_inr,
-  opd_hours = excluded.opd_hours;
+  opd_hours = excluded.opd_hours,
+  google_maps_url = excluded.google_maps_url;
 
 -- Seed initial Eye & Dental services only if empty
 insert into public.services (specialty, title, description, sort_order)

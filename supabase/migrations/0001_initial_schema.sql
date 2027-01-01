@@ -41,7 +41,7 @@ create table if not exists public.site_settings (
   phone_primary text not null default '7903742347',
   phone_secondary text not null default '9163426881',
   whatsapp_primary text not null default '917903742347',
-  google_maps_url text not null default 'https://maps.google.com/?q=Paliganj+Patna+Bihar',
+  google_maps_url text not null default 'https://maps.app.goo.gl/6BY8A2dDN3JDKSWU6?g_st=aw',
   instagram_url text not null default '',
   facebook_url text not null default '',
   youtube_url text not null default '',

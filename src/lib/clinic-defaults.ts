@@ -30,7 +30,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   phone_primary: "7903742347",
   phone_secondary: "9163426881",
   whatsapp_primary: "917903742347",
-  google_maps_url: "https://maps.google.com/?q=Paliganj+Patna+Bihar",
+  google_maps_url: "https://maps.app.goo.gl/6BY8A2dDN3JDKSWU6?g_st=aw",
   instagram_url: "",
   facebook_url: "",
   youtube_url: "",
