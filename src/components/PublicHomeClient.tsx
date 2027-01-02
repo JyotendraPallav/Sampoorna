@@ -19,6 +19,7 @@ import {
   Star,
 } from "lucide-react";
 import { t } from "@/lib/i18n";
+import { formatOpenDaysLabel } from "@/lib/schedule";
 import type { PublicClinicData } from "@/lib/public-data";
 import type { Specialty } from "@/lib/types";
 import { BookingSection } from "./BookingSection";
@@ -68,6 +69,8 @@ export function PublicHomeClient({ data }: { data: PublicClinicData }) {
   const whatsappUrl = `https://wa.me/${settings.whatsapp_primary}?text=${encodeURIComponent(
     "Namaste Sampoorna Clinic, I would like to enquire about an Eye or Dental consultation."
   )}`;
+
+  const openDaysLabel = formatOpenDaysLabel(settings.open_days ?? ["sun"]);
 
   const fullAddress = [
     settings.address_line1,
@@ -151,7 +154,9 @@ export function PublicHomeClient({ data }: { data: PublicClinicData }) {
                 <ShieldCheck className="w-4 h-4 text-primary" />
                 {t("noPrepaymentReassurance")} &#8377;{settings.consultation_fee_inr}
               </span>
-              <span>&bull; OPD: {settings.opd_hours}</span>
+              <span>
+                &bull; OPD: {openDaysLabel} ({settings.opd_hours})
+              </span>
             </div>
           </div>
 
@@ -408,7 +413,7 @@ export function PublicHomeClient({ data }: { data: PublicClinicData }) {
                   <Clock className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                   <div>
                     <p className="font-semibold text-on-surface">
-                      OPD Hours: {settings.opd_hours}
+                      OPD Hours: {openDaysLabel} &bull; {settings.opd_hours}
                     </p>
                     <p className="text-xs">{settings.weekly_off}</p>
                   </div>
@@ -454,7 +459,7 @@ export function PublicHomeClient({ data }: { data: PublicClinicData }) {
                     Do I need an advance booking or can I walk in?
                   </p>
                   <p className="text-on-surface-variant">
-                    Walk-ins are welcome daily ({settings.opd_hours}). Submitting a request simply lets our team keep your turn ready. Consultation fee is &#8377;{settings.consultation_fee_inr}, paid directly at the clinic.
+                    Walk-ins are welcome during OPD ({openDaysLabel}, {settings.opd_hours}). Submitting a request simply lets our team keep your turn ready. Consultation fee is &#8377;{settings.consultation_fee_inr}, paid directly at the clinic.
                   </p>
                 </div>
                 <div>

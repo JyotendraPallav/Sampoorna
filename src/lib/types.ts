@@ -1,3 +1,5 @@
+import type { WeekdayKey } from "./schedule";
+
 export type Specialty = "eye" | "dental";
 export type UserRole = "doctor" | "staff";
 export type AppointmentSession = "morning_11_2" | "afternoon_2_5" | "walk_in";
@@ -38,6 +40,7 @@ export interface SiteSettings {
   tagline: string;
   consultation_fee_inr: number;
   opd_hours: string;
+  open_days: WeekdayKey[];
   weekly_off: string;
   address_line1: string;
   address_line2: string;

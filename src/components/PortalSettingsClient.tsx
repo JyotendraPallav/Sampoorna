@@ -11,6 +11,7 @@ import {
   saveSiteSettings,
 } from "@/app/actions/portal";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
+import { WEEKDAYS, type WeekdayKey } from "@/lib/schedule";
 import type {
   ClinicUpdate,
   DoctorProfile,
@@ -70,6 +71,7 @@ export function PortalSettingsClient({
       tagline: settings.tagline,
       consultation_fee_inr: Number(settings.consultation_fee_inr) || 200,
       opd_hours: settings.opd_hours,
+      open_days: settings.open_days ?? ["sun"],
       weekly_off: settings.weekly_off,
       address_line1: settings.address_line1,
       address_line2: settings.address_line2,
@@ -279,6 +281,45 @@ export function PortalSettingsClient({
                 <option value="holiday">Holiday (Maroon)</option>
                 <option value="info">General (Gold)</option>
               </select>
+            </div>
+          </div>
+
+          {/* Open Days Picker (controls "Open Today" vs "Closed Today" pill automatically) */}
+          <div className="rounded-2xl bg-surface-cream p-4 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <label className="text-xs font-semibold text-primary-deep">
+                Clinic Open Days (controls &ldquo;Open Today&rdquo; vs &ldquo;Closed Today&rdquo; automatically)
+              </label>
+              <span className="text-[11px] text-on-surface-variant">
+                Tap days to toggle on/off
+              </span>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {WEEKDAYS.map((day) => {
+                const active = (settings.open_days ?? ["sun"]).includes(day.key);
+                return (
+                  <button
+                    key={day.key}
+                    type="button"
+                    onClick={() =>
+                      setSettings((s) => {
+                        const current = s.open_days ?? ["sun"];
+                        const next: WeekdayKey[] = active
+                          ? current.filter((d) => d !== day.key)
+                          : [...current, day.key];
+                        return { ...s, open_days: next };
+                      })
+                    }
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
+                      active
+                        ? "bg-primary text-on-primary border-primary"
+                        : "bg-surface-lowest text-on-surface-variant border-tertiary/30 hover:border-primary"
+                    }`}
+                  >
+                    {day.short}
+                  </button>
+                );
+              })}
             </div>
           </div>
 

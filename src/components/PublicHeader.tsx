@@ -3,6 +3,7 @@ import Link from "next/link";
 import { MessageCircle, Phone } from "lucide-react";
 import type { SiteSettings } from "@/lib/types";
 import { t } from "@/lib/i18n";
+import { OpenStatusPill } from "./OpenStatusPill";
 
 interface PublicHeaderProps {
   settings: SiteSettings;
@@ -67,10 +68,10 @@ export function PublicHeader({ settings }: PublicHeaderProps) {
           </nav>
 
           <div className="flex items-center gap-2.5">
-            <span className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-primary-fixed/50 text-primary-deep">
-              <span className="w-2 h-2 rounded-full bg-primary inline-block" />
-              {t("openTodayLabel")} &bull; {settings.opd_hours}
-            </span>
+            <OpenStatusPill
+              openDays={settings.open_days ?? ["sun"]}
+              opdHours={settings.opd_hours}
+            />
             <a
               href={`tel:${settings.phone_primary}`}
               className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border border-tertiary/40 bg-surface-lowest text-primary hover:bg-surface-low transition-colors"

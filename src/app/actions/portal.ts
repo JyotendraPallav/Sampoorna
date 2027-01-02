@@ -4,6 +4,7 @@ import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { getPortalSession } from "@/lib/portal-auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import type { WeekdayKey } from "@/lib/schedule";
 import type {
   AppointmentStatus,
   MedicineItem,
@@ -352,6 +353,7 @@ export async function saveSiteSettings(input: {
   tagline: string;
   consultation_fee_inr: number;
   opd_hours: string;
+  open_days: WeekdayKey[];
   weekly_off: string;
   address_line1: string;
   address_line2: string;
