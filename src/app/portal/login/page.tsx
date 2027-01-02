@@ -7,19 +7,25 @@ import { isSupabaseConfigured } from "@/lib/supabase/env";
 async function LoginContent({
   searchParams,
 }: {
-  searchParams: Promise<{ setup?: string; next?: string }>;
+  searchParams: Promise<{ setup?: string; next?: string; error?: string }>;
 }) {
   const params = await searchParams;
   const setupMissing = !isSupabaseConfigured() || params.setup === "1";
   const nextPath = params.next || "/portal/queue";
 
-  return <PortalLoginForm setupMissing={setupMissing} nextPath={nextPath} />;
+  return (
+    <PortalLoginForm
+      setupMissing={setupMissing}
+      nextPath={nextPath}
+      linkExpired={params.error === "reset_link_expired"}
+    />
+  );
 }
 
 export default function PortalLoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ setup?: string; next?: string }>;
+  searchParams: Promise<{ setup?: string; next?: string; error?: string }>;
 }) {
   return (
     <div className="min-h-screen bg-surface flex flex-col items-center justify-center p-4">

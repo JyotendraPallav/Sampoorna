@@ -9,7 +9,13 @@ import { getSupabaseEnv } from "./lib/supabase/env";
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  if (!pathname.startsWith("/portal") || pathname === "/portal/login") {
+  const publicPortalPaths = new Set([
+    "/portal/login",
+    "/portal/auth/callback",
+    "/portal/reset-password",
+  ]);
+
+  if (!pathname.startsWith("/portal") || publicPortalPaths.has(pathname)) {
     return NextResponse.next();
   }
 
